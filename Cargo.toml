@@ -1,0 +1,12 @@
+[package]
+name = "ncaa-stats-parser"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+clap = { version = "4.5.40", features = ["derive"] }
+csv = "1.3.1"
+reqwest = "0.12.20"
+scraper = "0.23.1"
+serde = {version = "1.0.219", features = ["derive"] }
+tokio = {version = "1.45.1", features = ["full"] }

@@ -1,4 +1,4 @@
-use std::{error::Error, io, collections::HashMap, fs::File};
+use std::{error::Error, collections::HashMap, fs::File};
 use crate::models::programs::Program;
 
 fn parse_programs(file_path: &str) -> Result<Vec<Program>, Box<dyn Error>> {

@@ -1,8 +1,9 @@
 use std::str::FromStr;
+use serde::{Serialize, Deserialize};
 
 use crate::errors::EnumParseError;
 
-#[derive(Debug, PartialEq)]
+#[derive(Debug, PartialEq, Serialize, Deserialize)]
 pub enum Year {
     Fr,
     So,
@@ -24,14 +25,15 @@ impl FromStr for Year {
     }
 }
 
-#[derive(Debug, PartialEq)]
+#[derive(Debug, PartialEq, Serialize, Deserialize)]
 pub enum Position {
     ATT,
     M,
     D,
     GK,
     LSM,
-    FO
+    FO,
+    Unknown
 }
 
 impl FromStr for Position {
@@ -45,12 +47,12 @@ impl FromStr for Position {
             "GK" => Ok(Position::GK),
             "LSM" => Ok(Position::LSM),
             "FO" => Ok(Position::FO),
-            _ => Err(EnumParseError)
+            _ => Ok(Position::Unknown)
         }
     }
 }
 
-#[derive(Debug)]
+#[derive(Debug, Serialize, Deserialize)]
 pub struct Player {
     pub team: u32,
     pub name: String,
